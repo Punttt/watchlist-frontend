@@ -5,8 +5,8 @@
     const watches = ref([]);
 
     onMounted(async () => {
-        const respones = await fetch('http://localhost:5000/watches');
-        const data = await respones.json();
+        const response = await fetch('http://localhost:5000/watches');
+        const data = await response.json();
         watches.value = data;
     })
 </script>
