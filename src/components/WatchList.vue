@@ -32,7 +32,22 @@
     }
     .grid {
         display: grid;
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: 1fr;
         gap: 1rem;
+    }
+
+    /* ======= Media queries ====== */
+    /* Tablet (600px och uppåt) */
+    @media (min-width: 600px) {
+        .grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    /* Desktop (900px och uppåt) */
+    @media (min-width: 900px) {
+        .grid {
+            grid-template-columns: repeat(4, 1fr);
+        }
     }
 </style>
