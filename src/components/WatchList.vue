@@ -1,6 +1,14 @@
 <script setup>
-    import {watches} from '../data/watches.js'
+    import { ref, onMounted } from 'vue'
     import WatchCard from './WatchCard.vue'
+
+    const watches = ref([]);
+
+    onMounted(async () => {
+        const respones = await fetch('https://localhost:5000/watches');
+        const data = await respones.json();
+        watches.value = data;
+    })
 </script>
 
 <template>
