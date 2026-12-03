@@ -13,26 +13,28 @@
   <form class="watch-form">
     <div class="field">
       <label for="brand">Märke</label>
-      <input id="brand" type="text" placeholder="t.ex. Omega" required />
+      <input v-model="watch.brand" id="brand" type="text" placeholder="t.ex. Omega" required />
     </div>
 
     <div class="field">
       <label for="model">Modell</label>
-      <input id="model" type="text" placeholder="t.ex. Seamaster 300M" required />
+      <input v-model="watch.model" id="model" type="text" placeholder="t.ex. Seamaster 300M" required />
     </div>
 
     <div class="field">
       <label for="price">Pris (kr)</label>
-      <input id="price" type="number" min="0" placeholder="0" />
+      <input v-model="watch.price" id="price" type="number" min="0" placeholder="0" />
     </div>
 
     <label class="checkbox" for="is_owned">
-      <input id="is_owned" type="checkbox" />
+      <input v-model="watch.is_owned" id="is_owned" type="checkbox" />
       Jag äger den här klockan
     </label>
 
     <button type="submit" class="submit">Spara klocka</button>
   </form>
+
+  <pre>{{ watch }}</pre>
 </template>
 
 <style scoped>
