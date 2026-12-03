@@ -1,3 +1,14 @@
+<script setup>
+  import { ref } from 'vue'
+
+  const watch = ref({
+    brand: '',
+    model: '',
+    price: 0,
+    is_owned: false,
+  })
+</script>
+
 <template>
   <form class="watch-form">
     <div class="field">
