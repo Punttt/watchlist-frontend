@@ -3,7 +3,7 @@ defineProps({
   watch: Object
 })
 
-const emit = defineEmits(['delete'])
+const emit = defineEmits(['delete', 'toggle-owned'])
 </script>
 
 <template>
@@ -22,7 +22,7 @@ const emit = defineEmits(['delete'])
 
     <div class="bottom">
       <p class="price">{{ watch.price.toLocaleString('sv-SE') }} kr</p>
-      <button type="button" class="toggle-owned">
+      <button type="button" class="toggle-owned" @click="emit('toggle-owned', watch)">
         {{ watch.is_owned ? 'Äger inte längre' : 'Markera som ägd' }}
       </button>
     </div>

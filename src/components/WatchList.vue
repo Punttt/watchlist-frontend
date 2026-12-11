@@ -19,6 +19,7 @@
         
     })
 
+    //funktion för att delete en klocka från db
     async function deleteWatch(id) {
         const response = await fetch(`http://localhost:5000/watches/${id}`, {
             method: 'DELETE'
@@ -26,6 +27,28 @@
 
         if( response.ok ) {
             watches.value = watches.value.filter(watch => watch.id !== id)
+        }
+    }
+
+    // Funktion för att ändra status på owned på en klocka
+    async function toggleOwned(watch) {
+        const updatedWatch = {
+            brand: watch.brand,
+            model: watch.model,
+            price: watch.price,
+            is_owned: !watch.is_owned
+        }
+
+        const response = await fetch(`http://localhost:5000/watches/${watch.id}`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(updatedWatch)
+        })
+
+        if (response.ok) {
+            watches.value = watches.value.map(w =>
+            w.id === watch.id ? { ...w, is_owned: updatedWatch.is_owned } : w
+            )
         }
     }
 </script>
@@ -38,7 +61,7 @@
             <p v-else-if="error" class="error">{{ error }}</p>
             <p v-else-if="watches.length === 0">Inga klockor i samlingen än.</p>
             <div v-else class="grid">
-                <WatchCard v-for="watch in watches" :key="watch.id" :watch="watch" @delete="deleteWatch" />
+                <WatchCard v-for="watch in watches" :key="watch.id" :watch="watch" @delete="deleteWatch" @toggle-owned="toggleOwned"/>
             </div>
         </div>
     </section>
