@@ -7,10 +7,16 @@
     price: 0,
     is_owned: false,
   })
+
+  const emit = defineEmits(['add-watch'])
+
+  function handleSubmit() {
+    emit('add-watch', { ...watch.value })
+  }
 </script>
 
 <template>
-  <form class="watch-form">
+  <form class="watch-form" @submit.prevent="handleSubmit">
     <div class="field">
       <label for="brand">Märke</label>
       <input v-model="watch.brand" id="brand" type="text" placeholder="t.ex. Omega" required />
@@ -23,7 +29,7 @@
 
     <div class="field">
       <label for="price">Pris (kr)</label>
-      <input v-model="watch.price" id="price" type="number" min="0" placeholder="0" />
+      <input v-model="watch.price" id="price" type="number" min="0" placeholder="0" required />
     </div>
 
     <label class="checkbox" for="is_owned">
@@ -33,8 +39,6 @@
 
     <button type="submit" class="submit">Spara klocka</button>
   </form>
-
-  <pre>{{ watch }}</pre>
 </template>
 
 <style scoped>
