@@ -3,11 +3,20 @@
     import WatchCard from './WatchCard.vue'
 
     const watches = ref([]);
+    const loading = ref(true);
+    const error = ref('');
 
     onMounted(async () => {
-        const response = await fetch('http://localhost:5000/watches');
-        const data = await response.json();
-        watches.value = data;
+        try {
+            const response = await fetch('http://localhost:5000/watches');
+            const data = await response.json();
+            watches.value = data;
+        } catch(err) {
+            error.value = 'Kunde inte hämta klockorna. Är servern igång?'
+        } finally {
+            loading.value = false;
+        }
+        
     })
 
     async function deleteWatch(id) {
@@ -25,9 +34,12 @@
     <section class="watch-list">
         <div class="container">
             <h1>Klockor</h1>
-            <div class="grid">
-                <WatchCard v-for="watch in watches" :key="watch.id" :watch="watch" @delete="deleteWatch"/>     
-            </div>     
+            <p v-if="loading">Hämtar klockor...</p>
+            <p v-else-if="error" class="error">{{ error }}</p>
+            <p v-else-if="watches.length === 0">Inga klockor i samlingen än.</p>
+            <div v-else class="grid">
+                <WatchCard v-for="watch in watches" :key="watch.id" :watch="watch" @delete="deleteWatch" />
+            </div>
         </div>
     </section>
 </template>
