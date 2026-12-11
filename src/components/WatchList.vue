@@ -9,6 +9,16 @@
         const data = await response.json();
         watches.value = data;
     })
+
+    async function deleteWatch(id) {
+        const response = await fetch(`http://localhost:5000/watches/${id}`, {
+            method: 'DELETE'
+        })
+
+        if( response.ok ) {
+            watches.value = watches.value.filter(watch => watch.id !== id)
+        }
+    }
 </script>
 
 <template>
@@ -16,7 +26,7 @@
         <div class="container">
             <h1>Klockor</h1>
             <div class="grid">
-                <WatchCard v-for="watch in watches" :key="watch.id" :watch="watch" />     
+                <WatchCard v-for="watch in watches" :key="watch.id" :watch="watch" @delete="deleteWatch"/>     
             </div>     
         </div>
     </section>

@@ -2,6 +2,8 @@
 defineProps({
   watch: Object
 })
+
+const emit = defineEmits(['delete'])
 </script>
 
 <template>
@@ -10,7 +12,7 @@ defineProps({
       <span class="badge" :class="{ 'badge--owned': watch.is_owned }">
         {{ watch.is_owned ? 'Äger' : 'Önskelista' }}
       </span>
-      <button type="button" class="delete" :aria-label="'Ta bort ' + watch.model">×</button>
+      <button type="button" class="delete" :aria-label="'Ta bort ' + watch.model" @click="emit('delete', watch.id)">×</button>
     </div>
 
     <div class="middle">

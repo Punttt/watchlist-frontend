@@ -11,6 +11,7 @@ async function addWatch(newWatch) {
     body: JSON.stringify(newWatch)
   })
 
+  // Skickas vidare till watches om ny klocka lades till.
   if (response.ok) {
     router.push('/watches')
   }
