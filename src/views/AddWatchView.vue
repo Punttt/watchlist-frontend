@@ -1,11 +1,26 @@
 <script setup>
+import { useRouter } from 'vue-router'
 import WatchForm from '@/components/WatchForm.vue'
+
+const router = useRouter();
+
+async function addWatch(newWatch) {
+  const response = await fetch('http://localhost:5000/watches', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(newWatch)
+  })
+
+  if (response.ok) {
+    router.push('/watches')
+  }
+}
 </script>
 
 <template>
   <section class="container-sm">
     <h1>Lägg till</h1>
-    <WatchForm />
+    <WatchForm @add-watch="addWatch" />
   </section>
 </template>
 
