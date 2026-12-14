@@ -4,6 +4,10 @@ En Single Page Application byggd med Vue.js för att hålla koll på en klocksam
 
 Laboration 3 i kursen Fullstack-utveckling med ramverk, Mittuniversitetet.
 
+## Videodemonstration
+
+▶️ **[Se videodemonstrationen på YouTube](https://youtu.be/MOEZLKqkRWo)**
+
 ## Funktioner
 
 - Startsida med banner och kort information om klocksamlande
@@ -65,10 +69,6 @@ För att webbplatsen ska fungera behöver webbtjänsten vara igång först:
 1. Starta MySQL i XAMPP
 2. Starta webbtjänsten med `npm run dev` i watch-api-mappen
 3. Webbtjänsten körs på `http://localhost:5000`
-
-## Videodemonstration
-
-https://youtu.be/MOEZLKqkRWo 
 
 ## Av
 
