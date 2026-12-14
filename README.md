@@ -68,7 +68,7 @@ För att webbplatsen ska fungera behöver webbtjänsten vara igång först:
 
 ## Videodemonstration
 
-Länk till video läggs till här.
+https://youtu.be/MOEZLKqkRWo 
 
 ## Av
 
