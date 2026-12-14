@@ -1,6 +1,6 @@
 # Watchlist – frontend
 
-En Single Page Application byggd med Vue.js för att hålla koll på en klocksamling. Webbplatsen konsumerar en egen REST-webbtjänst (från moment 2) och gör det möjligt att visa, lägga till och ta bort klockor.
+En Single Page Application byggd med Vue.js för att hålla koll på en klocksamling. Webbplatsen hämtar data från min egen webbtjänst från moment 2, och man kan visa, lägga till, uppdatera och ta bort klockor.
 
 Laboration 3 i kursen Fullstack-utveckling med ramverk, Mittuniversitetet.
 
@@ -10,6 +10,7 @@ Laboration 3 i kursen Fullstack-utveckling med ramverk, Mittuniversitetet.
 - Lista över klockor som hämtas från webbtjänsten
 - Formulär för att lägga till en klocka
 - Möjlighet att ta bort klockor
+- Markera en klocka som ägd eller inte
 - Info-sida med reflektioner kring Vue.js
 - Responsiv design med navigering för mobil
 
@@ -27,7 +28,6 @@ Laboration 3 i kursen Fullstack-utveckling med ramverk, Mittuniversitetet.
 src/
 ├── assets/       # Global CSS, bilder och logga
 ├── components/   # Återanvändbara komponenter (header, footer, kort, formulär)
-├── data/         # Testdata
 ├── router/       # Routes för applikationen
 ├── views/        # Sidor: Hem, Klockor, Lägg till, Om Vue
 ├── App.vue       # Grundlayout med header, RouterView och footer
@@ -58,11 +58,17 @@ npm run build
 
 ## Webbtjänst
 
-Applikationen hämtar data från en separat webbtjänst. Länk till webbtjänstens repo läggs till här.
+Webbplatsen hämtar data från min webbtjänst [watch-api](https://github.com/Punttt/watch-api), som körs lokalt.
 
-## Publicerad webbplats
+För att webbplatsen ska fungera behöver webbtjänsten vara igång först:
 
-Länk läggs till här efter publicering.
+1. Starta MySQL i XAMPP
+2. Starta webbtjänsten med `npm run dev` i watch-api-mappen
+3. Webbtjänsten körs på `http://localhost:5000`
+
+## Videodemonstration
+
+Länk till video läggs till här.
 
 ## Av
 
